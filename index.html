@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J&B Solutions — Home & Workplace Services Delivered</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #1B2F6E;
+    --navy-dark: #111E4A;
+    --navy-light: #243580;
+    --blue-accent: #2563EB;
+    --gold: #F59E0B;
+    --gray: #6B7280;
+    --gray-light: #F3F4F6;
+    --gray-mid: #E5E7EB;
+    --white: #FFFFFF;
+    --text-dark: #111827;
+    --text-mid: #374151;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-dark);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(17, 30, 74, 0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    padding: 0 40px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .nav-logo-text {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--white);
+    letter-spacing: -0.5px;
+  }
+
+  .nav-logo-text span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--navy-dark) !important;
+    font-weight: 700 !important;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-size: 13px !important;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: background 0.2s, transform 0.15s !important;
+  }
+
+  .nav-cta:hover { background: #FBBF24 !important; transform: translateY(-1px); }
+
+  /* HAMBURGER */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 32px;
+    height: 32px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 1100;
+    padding: 0;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: var(--white);
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* MOBILE MENU DRAWER */
+  .mobile-menu {
+    position: fixed;
+    top: 72px;
+    left: 0; right: 0;
+    background: var(--navy-dark);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.3);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+    z-index: 999;
+  }
+
+  .mobile-menu.open { max-height: 400px; }
+
+  .mobile-menu ul {
+    list-style: none;
+    padding: 12px 24px 24px;
+  }
+
+  .mobile-menu ul li { border-bottom: 1px solid rgba(255,255,255,0.06); }
+
+  .mobile-menu ul li a {
+    display: block;
+    padding: 16px 4px;
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .mobile-menu ul li:last-child {
+    border-bottom: none;
+    padding-top: 12px;
+  }
+
+  .mobile-menu .mobile-cta {
+    display: block;
+    text-align: center;
+    background: var(--gold);
+    color: var(--navy-dark);
+    font-weight: 700;
+    padding: 14px;
+    border-radius: 8px;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 50%, #1e3a8a 100%);
+    display: flex;
+    align-items: center;
+    padding: 120px 40px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(37,99,235,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(245,158,11,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(245,158,11,0.12);
+    border: 1px solid rgba(245,158,11,0.3);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.1s;
+  }
+
+  .hero-headline {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 58px;
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--white);
+    letter-spacing: -1.5px;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.25s;
+  }
+
+  .hero-headline em {
+    font-style: normal;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.72);
+    max-width: 480px;
+    margin-bottom: 40px;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.4s;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.55s;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy-dark);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 16px 32px;
+    border-radius: 8px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    background: #FBBF24;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(245,158,11,0.35);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 16px 32px;
+    border-radius: 8px;
+    text-decoration: none;
+    border: 1.5px solid rgba(255,255,255,0.35);
+    transition: border-color 0.2s, background 0.2s;
+    display: inline-block;
+  }
+
+  .btn-outline:hover {
+    border-color: rgba(255,255,255,0.75);
+    background: rgba(255,255,255,0.06);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 56px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.7s;
+  }
+
+  .stat-item { text-align: left; }
+
+  .stat-number {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-number span { color: var(--gold); }
+
+  .stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 500;
+  }
+
+  /* Hero right: visual card */
+  .hero-visual {
+    opacity: 0;
+    animation: fadeIn 0.8s ease forwards 0.5s;
+  }
+
+  .hero-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 40px;
+    backdrop-filter: blur(20px);
+    position: relative;
+  }
+
+  .hero-card-badge {
+    position: absolute;
+    top: -16px;
+    left: 32px;
+    background: var(--gold);
+    color: var(--navy-dark);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .service-item {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 20px 18px;
+    transition: background 0.2s, border-color 0.2s;
+    cursor: default;
+  }
+
+  .service-item:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(245,158,11,0.3);
+  }
+
+  .service-icon {
+    font-size: 28px;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .service-name {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .service-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+
+  /* TRUST BAR */
+  .trust-bar {
+    background: var(--navy-dark);
+    padding: 20px 40px;
+    border-bottom: 2px solid var(--gold);
+  }
+
+  .trust-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(255,255,255,0.85);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+
+  .trust-item .check {
+    color: var(--gold);
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  /* SECTION BASE */
+  section { padding: 100px 40px; }
+
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+
+  .section-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--blue-accent);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 42px;
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--navy-dark);
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 17px;
+    color: var(--gray);
+    line-height: 1.7;
+    font-weight: 300;
+    max-width: 600px;
+  }
+
+  .section-header { margin-bottom: 64px; }
+
+  /* WHY SECTION */
+  .why-section { background: var(--gray-light); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .why-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 40px 32px;
+    border: 1px solid var(--gray-mid);
+    transition: box-shadow 0.25s, transform 0.25s, border-color 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .why-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--navy), var(--blue-accent));
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .why-card:hover {
+    box-shadow: 0 20px 60px rgba(27,47,110,0.1);
+    transform: translateY(-4px);
+    border-color: rgba(27,47,110,0.15);
+  }
+
+  .why-card:hover::before { opacity: 1; }
+
+  .why-icon {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue-accent) 100%);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 24px;
+  }
+
+  .why-card h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--navy-dark);
+    margin-bottom: 12px;
+  }
+
+  .why-card p {
+    font-size: 15px;
+    color: var(--gray);
+    line-height: 1.65;
+  }
+
+  /* SERVICES SECTION */
+  .services-section { background: var(--white); }
+
+  .services-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .svc-card {
+    border: 1.5px solid var(--gray-mid);
+    border-radius: 16px;
+    padding: 36px;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .svc-card:hover {
+    border-color: var(--navy);
+    box-shadow: 0 8px 32px rgba(27,47,110,0.08);
+  }
+
+  .svc-num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--gray-mid);
+    line-height: 1;
+    flex-shrink: 0;
+    min-width: 48px;
+  }
+
+  .svc-body h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--navy-dark);
+    margin-bottom: 8px;
+  }
+
+  .svc-body p {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.65;
+  }
+
+  .svc-tag {
+    display: inline-block;
+    background: var(--gray-light);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-top: 10px;
+  }
+
+  /* AREAS */
+  .areas-section { background: var(--navy-dark); padding: 80px 40px; }
+
+  .areas-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .areas-section .section-eyebrow { color: var(--gold); }
+  .areas-section .section-title { color: var(--white); }
+  .areas-section .section-sub { color: rgba(255,255,255,0.6); }
+
+  .areas-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 32px;
+  }
+
+  .area-tag {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.85);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 18px;
+    border-radius: 6px;
+    transition: background 0.2s, border-color 0.2s;
+    cursor: default;
+  }
+
+  .area-tag:hover {
+    background: rgba(245,158,11,0.12);
+    border-color: rgba(245,158,11,0.4);
+    color: var(--gold);
+  }
+
+  .areas-feature {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 48px;
+  }
+
+  .feature-list { list-style: none; }
+
+  .feature-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    color: rgba(255,255,255,0.8);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .feature-list li:last-child { border-bottom: none; }
+
+  .feature-list .dot {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+
+  /* PRICING SECTION */
+  .pricing-section { background: var(--gray-light); }
+
+  .pricing-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 48px;
+    background: var(--white);
+    border: 1.5px solid var(--gray-mid);
+    border-radius: 12px;
+    padding: 6px;
+    width: fit-content;
+  }
+
+  .tab-btn {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 12px 28px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    background: transparent;
+    color: var(--gray);
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .tab-btn.active {
+    background: var(--navy-dark);
+    color: var(--white);
+    box-shadow: 0 4px 16px rgba(17,30,74,0.25);
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+
+  .price-card {
+    background: var(--white);
+    border: 1.5px solid var(--gray-mid);
+    border-radius: 18px;
+    padding: 36px 28px;
+    position: relative;
+    transition: box-shadow 0.25s, transform 0.25s;
+  }
+
+  .price-card:hover {
+    box-shadow: 0 16px 48px rgba(27,47,110,0.12);
+    transform: translateY(-4px);
+  }
+
+  .price-card.featured {
+    background: var(--navy-dark);
+    border-color: var(--navy-dark);
+    color: var(--white);
+    transform: scale(1.04);
+  }
+
+  .price-card.featured:hover { transform: scale(1.04) translateY(-4px); }
+
+  .popular-badge {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--gold);
+    color: var(--navy-dark);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .plan-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 6px;
+  }
+
+  .price-card.featured .plan-label { color: rgba(255,255,255,0.55); }
+
+  .plan-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--navy-dark);
+    margin-bottom: 4px;
+  }
+
+  .price-card.featured .plan-name { color: var(--white); }
+
+  .plan-size {
+    font-size: 12px;
+    color: var(--gray);
+    margin-bottom: 24px;
+  }
+
+  .price-card.featured .plan-size { color: rgba(255,255,255,0.5); }
+
+  .plan-price {
+    margin-bottom: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--gray-mid);
+  }
+
+  .price-card.featured .plan-price { border-bottom-color: rgba(255,255,255,0.1); }
+
+  .price-amount {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1;
+  }
+
+  .price-card.featured .price-amount { color: var(--gold); }
+
+  .price-amount sup { font-size: 22px; vertical-align: top; margin-top: 8px; }
+  .price-amount sub { font-size: 14px; font-weight: 500; color: var(--gray); vertical-align: bottom; }
+  .price-card.featured .price-amount sub { color: rgba(255,255,255,0.5); }
+
+  .plan-features { list-style: none; margin-bottom: 32px; }
+
+  .plan-features li {
+    font-size: 14px;
+    color: var(--text-mid);
+    padding: 8px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.4;
+  }
+
+  .price-card.featured .plan-features li { color: rgba(255,255,255,0.8); }
+
+  .plan-features .check { color: var(--blue-accent); font-weight: 700; flex-shrink: 0; }
+  .price-card.featured .plan-features .check { color: var(--gold); }
+
+  .price-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1.5px solid var(--navy);
+    background: transparent;
+    color: var(--navy);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .price-btn:hover { background: var(--navy); color: var(--white); }
+
+  .price-card.featured .price-btn {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--navy-dark);
+  }
+
+  .price-card.featured .price-btn:hover { background: #FBBF24; }
+
+  /* residential 3-col */
+  .pricing-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  .dispenser-note {
+    margin-top: 32px;
+    background: var(--white);
+    border: 1.5px solid var(--gray-mid);
+    border-radius: 12px;
+    padding: 24px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .dispenser-note p {
+    font-size: 14px;
+    color: var(--text-mid);
+  }
+
+  .dispenser-note strong { color: var(--navy-dark); }
+
+  .addon-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .addon-card {
+    background: var(--white);
+    border: 1.5px solid var(--gray-mid);
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .addon-card h4 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--navy-dark);
+  }
+
+  .addon-card p {
+    font-size: 12px;
+    color: var(--gray);
+    margin-top: 3px;
+  }
+
+  .addon-price {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--blue-accent);
+    white-space: nowrap;
+  }
+
+  /* FAQ */
+  .faq-section { background: var(--white); }
+
+  .faq-list { max-width: 760px; }
+
+  .faq-item {
+    border-bottom: 1px solid var(--gray-mid);
+    padding: 28px 0;
+  }
+
+  .faq-q {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--navy-dark);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .faq-q .icon {
+    width: 28px; height: 28px;
+    background: var(--gray-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+    color: var(--navy);
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .faq-item.open .faq-q .icon {
+    background: var(--navy);
+    color: var(--white);
+    transform: rotate(45deg);
+  }
+
+  .faq-a {
+    font-size: 15px;
+    color: var(--gray);
+    line-height: 1.7;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+  }
+
+  .faq-item.open .faq-a {
+    max-height: 200px;
+    padding-top: 16px;
+  }
+
+  /* CTA SECTION */
+  .cta-section {
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+    padding: 100px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: -200px; left: 50%;
+    transform: translateX(-50%);
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(37,99,235,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-section h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .cta-section p {
+    font-size: 18px;
+    color: rgba(255,255,255,0.65);
+    max-width: 520px;
+    margin: 0 auto 48px;
+    line-height: 1.6;
+    position: relative;
+  }
+
+  /* CONTACT FORM */
+  .contact-form {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 48px;
+    max-width: 600px;
+    margin: 0 auto;
+    position: relative;
+    backdrop-filter: blur(10px);
+  }
+
+  .form-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--white);
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .form-group { margin-bottom: 16px; }
+
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 8px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    padding: 14px 16px;
+    color: var(--white);
+    font-size: 15px;
+    font-family: 'Inter', sans-serif;
+    transition: border-color 0.2s, background 0.2s;
+    outline: none;
+  }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(255,255,255,0.3); }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold);
+    background: rgba(255,255,255,0.1);
+  }
+
+  .form-group select option { background: var(--navy-dark); color: var(--white); }
+
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  .form-submit {
+    width: 100%;
+    padding: 16px;
+    background: var(--gold);
+    color: var(--navy-dark);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 8px;
+  }
+
+  .form-submit:hover { background: #FBBF24; transform: translateY(-1px); }
+
+  .form-note {
+    text-align: center;
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    margin-top: 16px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #0A1230;
+    padding: 60px 40px 32px;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .footer-brand p {
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 320px;
+    margin-top: 16px;
+  }
+
+  .footer-brand .tagline {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 6px;
+  }
+
+  .footer-col h4 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 20px;
+  }
+
+  .footer-col ul { list-style: none; }
+
+  .footer-col ul li {
+    margin-bottom: 12px;
+    font-size: 14px;
+  }
+
+  .footer-col ul a {
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-col ul a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 13px;
+  }
+
+  .footer-bottom a { color: rgba(255,255,255,0.4); text-decoration: none; }
+
+  /* HIDDEN PANELS */
+  .pricing-panel { display: none; }
+  .pricing-panel.active { display: block; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* MOBILE SERVICES STRIP (shown only on small screens) */
+  .mobile-services-strip {
+    display: none;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 4px 2px 8px;
+    margin-top: 32px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .mobile-services-strip::-webkit-scrollbar { display: none; }
+
+  .mobile-service-pill {
+    flex: 0 0 auto;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 16px 18px;
+    min-width: 128px;
+    text-align: center;
+  }
+
+  .mobile-service-pill .service-icon { font-size: 24px; margin-bottom: 6px; }
+
+  .mobile-service-pill .service-name {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+    .hero-headline { font-size: 38px; }
+    .hero-visual { display: none; }
+    .mobile-services-strip { display: flex; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero-stats { gap: 24px; flex-wrap: wrap; }
+    .why-grid { grid-template-columns: 1fr; }
+    .services-list { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr 1fr; }
+    .pricing-grid-3 { grid-template-columns: 1fr; }
+    .areas-inner { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    nav { padding: 0 20px; }
+    section { padding: 70px 24px; }
+    .trust-inner { gap: 24px; }
+  }
+
+  @media (max-width: 560px) {
+    .hero-headline { font-size: 32px; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .price-card.featured { transform: none; }
+    .price-card.featured:hover { transform: translateY(-4px); }
+    .addon-grid { grid-template-columns: 1fr; }
+    .dispenser-note { flex-direction: column; align-items: flex-start; }
+    .cta-section h2 { font-size: 32px; }
+    .contact-form { padding: 32px 24px; }
+    .hero-stats { gap: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-text">J<span>&</span>B <span style="color:white;font-weight:400;">Solutions</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#areas">Service Area</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+  <button class="hamburger" id="hamburgerBtn" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="#services" onclick="closeMobileMenu()">Services</a></li>
+    <li><a href="#pricing" onclick="closeMobileMenu()">Pricing</a></li>
+    <li><a href="#areas" onclick="closeMobileMenu()">Service Area</a></li>
+    <li><a href="#faq" onclick="closeMobileMenu()">FAQ</a></li>
+    <li><a href="#contact" class="mobile-cta" onclick="closeMobileMenu()">Get a Quote</a></li>
+  </ul>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid">
+    <div class="hero-content">
+      <div class="hero-eyebrow">&#10003; Oklahoma's Local Delivery Partner</div>
+      <h1 class="hero-headline">
+        Water. Coffee.<br>Supplies.<br><em>Delivered.</em>
+      </h1>
+      <p class="hero-sub">
+        Stop hauling heavy bottles and making unnecessary store runs. J&B Solutions delivers everything your home or business needs, on your schedule, right to your door.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Get a Free Quote</a>
+        <a href="#pricing" class="btn-outline">View Plans</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-number">8<span>+</span></div>
+          <div class="stat-label">Cities Served</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number"><span>$</span>29</div>
+          <div class="stat-label">Plans Start At</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">0<span></span></div>
+          <div class="stat-label">Contracts Required</div>
+        </div>
+      </div>
+      <div class="mobile-services-strip">
+        <div class="mobile-service-pill">
+          <span class="service-icon">💧</span>
+          <div class="service-name">Water</div>
+        </div>
+        <div class="mobile-service-pill">
+          <span class="service-icon">☕</span>
+          <div class="service-name">Coffee</div>
+        </div>
+        <div class="mobile-service-pill">
+          <span class="service-icon">📦</span>
+          <div class="service-name">Supplies</div>
+        </div>
+        <div class="mobile-service-pill">
+          <span class="service-icon">🚚</span>
+          <div class="service-name">Delivery</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-card-badge">What We Deliver</div>
+        <div class="services-grid">
+          <div class="service-item">
+            <span class="service-icon">💧</span>
+            <div class="service-name">Water</div>
+            <div class="service-desc">Scheduled home & office delivery</div>
+          </div>
+          <div class="service-item">
+            <span class="service-icon">☕</span>
+            <div class="service-name">Coffee</div>
+            <div class="service-desc">Breakroom coffee service</div>
+          </div>
+          <div class="service-item">
+            <span class="service-icon">📦</span>
+            <div class="service-name">Supplies</div>
+            <div class="service-desc">Office & workplace essentials</div>
+          </div>
+          <div class="service-item">
+            <span class="service-icon">🚚</span>
+            <div class="service-name">Delivery</div>
+            <div class="service-desc">Same-day & next-day options</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-item"><span class="check">&#10003;</span> No Contracts</div>
+    <div class="trust-item"><span class="check">&#10003;</span> Local & Oklahoma-Owned</div>
+    <div class="trust-item"><span class="check">&#10003;</span> Same-Day Delivery Available</div>
+    <div class="trust-item"><span class="check">&#10003;</span> Residential & Commercial</div>
+    <div class="trust-item"><span class="check">&#10003;</span> Flexible Monthly Plans</div>
+  </div>
+</div>
+
+<!-- WHY SECTION -->
+<section class="why-section" id="about">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Why J&B Solutions</div>
+      <h2 class="section-title">Built for Oklahoma Families<br>and Businesses</h2>
+      <p class="section-sub">We started with one goal: make life easier. No contracts, no hassle, no unnecessary trips to the store.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon">🤝</div>
+        <h3>Personalized Service</h3>
+        <p>We treat every customer like a neighbor. Local, responsive, and always ready when you need us. You reach real people, not automated systems.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">⚡</div>
+        <h3>Fast, Flexible Delivery</h3>
+        <p>Scheduled recurring delivery, next-day service, and same-day options when available. We work around your schedule, not the other way around.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">🏠</div>
+        <h3>Home & Workplace Ready</h3>
+        <p>From a 1-person household to a 50-person office, church, gym, or daycare, we have a plan that fits. One provider for everything you need.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES SECTION -->
+<section class="services-section" id="services">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Our Services</div>
+      <h2 class="section-title">More Than Just Water</h2>
+      <p class="section-sub">Water delivery is where most customers start. But J&B Solutions is building a complete home and workplace delivery network.</p>
+    </div>
+    <div class="services-list">
+      <div class="svc-card reveal">
+        <div class="svc-num">01</div>
+        <div class="svc-body">
+          <h3>Water Delivery</h3>
+          <p>Fresh drinking water delivered directly to your home or business on a schedule that works for you. No more carrying heavy jugs from the store.</p>
+          <span class="svc-tag">Residential + Commercial</span>
+        </div>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-num">02</div>
+        <div class="svc-body">
+          <h3>Water Cooler Rentals</h3>
+          <p>Basic hot/cold and premium stainless dispensers available to rent or purchase. Add to any water delivery plan.</p>
+          <span class="svc-tag">Add-On Available</span>
+        </div>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-num">03</div>
+        <div class="svc-body">
+          <h3>Coffee Service</h3>
+          <p>Keep your team fueled. We deliver coffee, cups, creamers, and breakroom supplies so your workplace stays stocked and productive.</p>
+          <span class="svc-tag">Workplace</span>
+        </div>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-num">04</div>
+        <div class="svc-body">
+          <h3>Office & Breakroom Supplies</h3>
+          <p>Snacks, supplies, restocking programs, and courier services. J&B Solutions is your one trusted local provider for everything your home or business needs.</p>
+          <span class="svc-tag">Coming Soon</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING SECTION -->
+<section class="pricing-section" id="pricing">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Simple Pricing</div>
+      <h2 class="section-title">Plans for Every Home<br>and Business</h2>
+      <p class="section-sub">No contracts. No hidden fees. Pick the plan that fits and change it any time.</p>
+    </div>
+
+    <div class="pricing-tabs reveal">
+      <button class="tab-btn active" onclick="switchTab('residential')">Residential</button>
+      <button class="tab-btn" onclick="switchTab('commercial')">Commercial</button>
+    </div>
+
+    <!-- RESIDENTIAL -->
+    <div class="pricing-panel active" id="panel-residential">
+      <div class="pricing-grid-3">
+        <div class="price-card reveal">
+          <div class="plan-label">For 1-2 People</div>
+          <div class="plan-name">Starter</div>
+          <div class="plan-size">Great for individuals or couples</div>
+          <div class="plan-price">
+            <div class="price-amount"><sup>$</sup>29<span style="font-size:20px;font-weight:700;">.99</span><sub>/mo</sub></div>
+          </div>
+          <ul class="plan-features">
+            <li><span class="check">&#10003;</span> 2 jugs/month</li>
+            <li><span class="check">&#10003;</span> Scheduled delivery</li>
+            <li><span class="check">&#10003;</span> $8/jug extra, Next-Day</li>
+            <li><span class="check">&#10003;</span> No contract</li>
+          </ul>
+          <button class="price-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Started</button>
+        </div>
+        <div class="price-card featured reveal">
+          <div class="popular-badge">Most Popular</div>
+          <div class="plan-label">For Growing Families</div>
+          <div class="plan-name">Family</div>
+          <div class="plan-size">The most popular choice</div>
+          <div class="plan-price">
+            <div class="price-amount"><sup>$</sup>49<span style="font-size:20px;font-weight:700;">.99</span><sub>/mo</sub></div>
+          </div>
+          <ul class="plan-features">
+            <li><span class="check">&#10003;</span> 4 jugs/month</li>
+            <li><span class="check">&#10003;</span> Scheduled delivery</li>
+            <li><span class="check">&#10003;</span> $7/jug extra, Next-Day</li>
+            <li><span class="check">&#10003;</span> No contract</li>
+          </ul>
+          <button class="price-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Started</button>
+        </div>
+        <div class="price-card reveal">
+          <div class="plan-label">Best Value, 8 Jugs</div>
+          <div class="plan-name">Premium</div>
+          <div class="plan-size">Priority delivery included</div>
+          <div class="plan-price">
+            <div class="price-amount"><sup>$</sup>79<span style="font-size:20px;font-weight:700;">.99</span><sub>/mo</sub></div>
+          </div>
+          <ul class="plan-features">
+            <li><span class="check">&#10003;</span> 8 jugs/month</li>
+            <li><span class="check">&#10003;</span> Priority delivery</li>
+            <li><span class="check">&#10003;</span> $6/jug extra, Next-Day</li>
+            <li><span class="check">&#10003;</span> No contract</li>
+          </ul>
+          <button class="price-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Started</button>
+        </div>
+      </div>
+      <div class="dispenser-note reveal">
+        <div>
+          <p><strong>Add a Dispenser to Any Plan</strong></p>
+          <p style="margin-top:4px;">Basic Hot/Cold: $9.99/mo &nbsp;|&nbsp; Premium Stainless: $14.99/mo</p>
+        </div>
+        <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Add to My Plan</button>
+      </div>
+      <div class="addon-grid reveal">
+        <div class="addon-card">
+          <div>
+            <h4>Same-Day Delivery</h4>
+            <p>Need water fast? We have you covered.</p>
+          </div>
+          <div class="addon-price">$15</div>
+        </div>
+        <div class="addon-card">
+          <div>
+            <h4>Emergency Weekend</h4>
+            <p>We deliver when others don't.</p>
+          </div>
+          <div class="addon-price">$25</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMMERCIAL -->
+    <div class="pricing-panel" id="panel-commercial">
+      <div class="pricing-grid">
+        <div class="price-card reveal">
+          <div class="plan-label">1-10 Employees</div>
+          <div class="plan-name">Small Office</div>
+          <div class="plan-size">Perfect for small teams</div>
+          <div class="plan-price">
+            <div class="price-amount"><sup>$</sup>69<sub>/mo</sub></div>
+          </div>
+          <ul class="plan-features">
+            <li><span class="check">&#10003;</span> 4 jugs/month</li>
+            <li><span class="check">&#10003;</span> Dispenser included</li>
+            <li><span class="check">&#10003;</span> Next-Day extra jugs</li>
+          </ul>
+          <button class="price-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Started</button>
+        </div>
+        <div class="price-card featured reveal">
+          <div class="popular-badge">Most Popular</div>
+          <div class="plan-label">11-25 Employees</div>
+          <div class="plan-name">Growing Business</div>
+          <div class="plan-size">Our most popular office plan</div>
+          <div class="plan-price">
+            <div class="price-amount"><sup>$</sup>119<sub>/mo</sub></div>
+          </div>
+          <ul class="plan-features">
+            <li><span class="check">&#10003;</span> 8 jugs/month</li>
+            <li><span class="check">&#10003;</span> Dispenser included</li>
+            <li><span class="check">&#10003;</span> Next-Day extra jugs</li>
+          </ul>
+          <button class="price-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Started</button>
+        </div>
+        <div class="price-card reveal">
+          <div class="plan-label">26-50 Employees</div>
+          <div class="plan-name">Medium Office</div>
+          <div class="plan-size">Built for growing teams</div>
+          <div class="plan-price">
+            <div class="price-amount"><sup>$</sup>169<sub>/mo</sub></div>
+          </div>
+          <ul class="plan-features">
+            <li><span class="check">&#10003;</span> 12 jugs/month</li>
+            <li><span class="check">&#10003;</span> Dispenser included</li>
+            <li><span class="check">&#10003;</span> Next-Day extra jugs</li>
+          </ul>
+          <button class="price-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Started</button>
+        </div>
+        <div class="price-card reveal">
+          <div class="plan-label">50+ Employees</div>
+          <div class="plan-name">Large Business</div>
+          <div class="plan-size">Custom volume pricing</div>
+          <div class="plan-price">
+            <div class="price-amount" style="font-size:36px;">Custom</div>
+          </div>
+          <ul class="plan-features">
+            <li><span class="check">&#10003;</span> $199-499/mo typical</li>
+            <li><span class="check">&#10003;</span> Dispenser included</li>
+            <li><span class="check">&#10003;</span> Volume pricing available</li>
+          </ul>
+          <button class="price-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Request a Quote</button>
+        </div>
+      </div>
+      <div class="addon-grid reveal" style="margin-top:32px;">
+        <div class="addon-card">
+          <div>
+            <h4>Same-Day Delivery</h4>
+            <p>Need water fast? We have you covered.</p>
+          </div>
+          <div class="addon-price">$15</div>
+        </div>
+        <div class="addon-card">
+          <div>
+            <h4>Emergency Weekend</h4>
+            <p>We deliver when others don't.</p>
+          </div>
+          <div class="addon-price">$25</div>
+        </div>
+      </div>
+      <div class="dispenser-note reveal" style="margin-top:24px;">
+        <p><strong>Business Launch Special:</strong> FREE Dispenser Rental for your first 30 days. New customers only.</p>
+        <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Claim Offer</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE AREAS -->
+<section class="areas-section" id="areas">
+  <div class="areas-inner">
+    <div>
+      <div class="section-eyebrow">Service Area</div>
+      <h2 class="section-title" style="color:white;">Serving the Greater Tulsa Region</h2>
+      <p class="section-sub">We deliver to homes and businesses across the Tulsa metro and surrounding communities. Not sure if we serve your area? Contact us and we will find out.</p>
+      <div class="areas-tags">
+        <span class="area-tag">Tulsa</span>
+        <span class="area-tag">Broken Arrow</span>
+        <span class="area-tag">Bixby</span>
+        <span class="area-tag">Jenks</span>
+        <span class="area-tag">Owasso</span>
+        <span class="area-tag">Sand Springs</span>
+        <span class="area-tag">Stillwater</span>
+        <span class="area-tag">Surrounding Communities</span>
+      </div>
+    </div>
+    <div class="areas-feature reveal">
+      <ul class="feature-list">
+        <li><span class="dot"></span>Residential homes and apartments</li>
+        <li><span class="dot"></span>Small businesses and offices</li>
+        <li><span class="dot"></span>Churches and daycares</li>
+        <li><span class="dot"></span>Gyms and fitness studios</li>
+        <li><span class="dot"></span>Restaurants and retail locations</li>
+        <li><span class="dot"></span>Schools and community organizations</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Questions</div>
+      <h2 class="section-title">Common Questions</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Do you offer same-day delivery?
+          <span class="icon">+</span>
+        </div>
+        <div class="faq-a">Yes. Same-day delivery is available in select areas based on route availability. Contact us to check availability for your address.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Do I need to sign a contract?
+          <span class="icon">+</span>
+        </div>
+        <div class="faq-a">No contracts. We offer flexible month-to-month plans. You stay because the service is good, not because you are locked in.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Do you provide water coolers?
+          <span class="icon">+</span>
+        </div>
+        <div class="faq-a">Yes. We offer water cooler rentals and sales. Basic hot/cold units and premium stainless dispensers are both available to add to any plan.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Do you serve homes and businesses?
+          <span class="icon">+</span>
+        </div>
+        <div class="faq-a">Yes. We serve both residential and commercial customers, including offices, churches, daycares, gyms, and businesses of all sizes.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          What areas do you serve?
+          <span class="icon">+</span>
+        </div>
+        <div class="faq-a">Tulsa, Broken Arrow, Bixby, Jenks, Owasso, Sand Springs, Stillwater, and surrounding communities. Contact us if you are unsure about your location.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          How do I get started?
+          <span class="icon">+</span>
+        </div>
+        <div class="faq-a">Fill out the contact form below and we will reach out to set up your delivery. It takes less than 2 minutes to get started.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA + CONTACT FORM -->
+<section class="cta-section" id="contact">
+  <h2>Ready to Get Started?</h2>
+  <p>Fill out the form and we will contact you to set up your delivery. No contracts. No pressure.</p>
+  <div class="contact-form reveal">
+    <div class="form-title">Request a Free Quote</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>First Name</label>
+        <input type="text" placeholder="John">
+      </div>
+      <div class="form-group">
+        <label>Last Name</label>
+        <input type="text" placeholder="Smith">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" placeholder="john@email.com">
+    </div>
+    <div class="form-group">
+      <label>Phone Number</label>
+      <input type="tel" placeholder="(918) 555-0000">
+    </div>
+    <div class="form-group">
+      <label>Service Type</label>
+      <select>
+        <option value="">Select one...</option>
+        <option>Residential Water Delivery</option>
+        <option>Commercial Water Delivery</option>
+        <option>Water Cooler Rental</option>
+        <option>Coffee Service</option>
+        <option>Other / Not Sure Yet</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>City</label>
+      <input type="text" placeholder="Tulsa, Owasso, Broken Arrow...">
+    </div>
+    <div class="form-group">
+      <label>Anything Else? (Optional)</label>
+      <textarea placeholder="Tell us about your delivery needs..."></textarea>
+    </div>
+    <button class="form-submit">Send My Quote Request</button>
+    <div class="form-note">We respond within 1 business day. Your information stays private.</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div style="font-family:'Montserrat',sans-serif;font-size:24px;font-weight:900;color:white;">J&B <span style="color:#F59E0B;">Solutions</span></div>
+        <div class="tagline">Home & Workplace Services Delivered</div>
+        <p>Local, reliable delivery for Oklahoma homes and businesses. Water, coffee, supplies, and more, brought to your door.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Water Delivery</a></li>
+          <li><a href="#services">Water Cooler Rentals</a></li>
+          <li><a href="#services">Coffee Service</a></li>
+          <li><a href="#services">Office Supplies</a></li>
+          <li><a href="#services">Courier Services</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#areas">Service Area</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 J&B Solutions. All rights reserved.</span>
+      <span>Local. Reliable. Solutions That Keep You Moving.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  function toggleMobileMenu() {
+    document.getElementById('hamburgerBtn').classList.toggle('open');
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  function closeMobileMenu() {
+    document.getElementById('hamburgerBtn').classList.remove('open');
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  // Tab switching
+  function switchTab(tab) {
+    document.querySelectorAll('.pricing-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + tab).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // FAQ accordion
+  function toggleFaq(el) {
+    const item = el.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Smooth nav
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
